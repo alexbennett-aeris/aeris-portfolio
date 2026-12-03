@@ -1,32 +1,26 @@
-# AERIS — Linux VPN Client Case Study
+# AERIS — Privacy-focused desktop VPN client
 
-AERIS is a desktop VPN client prototype for connecting to a user-managed server. This portfolio repository documents one tested Linux scenario: installing the client, bringing up a connection from the desktop UI, verifying traffic, and returning to normal networking after disconnect.
+I started AERIS to use my own VPN server and control what it stores.
+I wanted to know whether my traffic was actually going through the tunnel,
+what happened if the connection dropped, and how to get back online safely.
 
-## What was built
+## What I verified
 
-- A desktop interface for configuring, connecting, disconnecting, and reopening a saved connection.
-- A Linux `.deb` package that includes the application runtime.
-- A Hysteria2 connection to a Debian test server.
-- An acceptance checklist that distinguishes a running connection from verified traffic through the tunnel.
-
-## What was verified
-
-The Hysteria2 package was tested on a clean **Linux Mint 22.1 (amd64)** virtual machine. The results below are recorded in the project's November 2026 test notes; they are not a new test run.
-
-| Scenario | Observed result |
+| Environment | Result |
 | --- | --- |
-| Install the package and open the client | Installed and launched from the packaged runtime |
-| Configure and connect from the desktop UI | The test connection started |
-| Check the data path | DNS resolved and an HTTPS request returned HTTP 200 through the tunnel interface |
-| Disconnect explicitly | Ordinary DNS resolution and HTTPS access worked after disconnect |
-| Reopen the client | The saved connection was available without automatically reconnecting |
+| **Linux Mint 22.1 · Hysteria2** | Installed a single `.deb`, configured and connected in the desktop app, and verified DNS and HTTPS through the VPN. Explicitly disconnecting restored ordinary internet access. Reopening the app showed the saved connection with the VPN off. |
+| **Ubuntu 24.04.5 LTS · isolated lab** | Switched from Hysteria2 to VLESS/TCP/REALITY and back in the desktop app. Verified traffic through both tunnels and confirmed that direct connectivity returned after disconnecting. |
+| **Ubuntu 24.04.5 LTS · forced-stop tests** | Stopped each VPN process separately. An independent observer on the lab network saw no new direct test traffic on the monitored channels, including IPv4, IPv6, and DNS. |
 
-## Why these checks mattered
+## Current status
 
-A running process or a connected indicator does not prove that traffic passes through the VPN. The test checked the actual data path, then checked normal connectivity after disconnect. Reopening the app was a separate check to catch an unwanted automatic reconnect.
+AERIS is a Linux prototype. The disconnect and forced-stop results above
+apply to the tested builds and environments. Broader network and Windows
+validation, along with verification of server data retention, are pending.
+The next Linux check is recovery from a failed connection attempt through
+the desktop app.
 
-## Scope
+This repository contains the public case study. The source code,
+installers, and server access details are private.
 
-This is a prototype case study, not a production release or a security audit. The Linux results above do not establish support for other distributions or Windows, end-to-end Xray support, or a strict kill switch across failure scenarios.
-
-This repository is documentation only. It does not include the working source tree, installer binaries, live server addresses, or connection credentials.
+*Updated December 3, 2026.*
