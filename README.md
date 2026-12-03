@@ -4,6 +4,11 @@ I started AERIS to use my own VPN server and control what it stores.
 I wanted to know whether my traffic was actually going through the tunnel,
 what happened if the connection dropped, and how to get back online safely.
 
+## Desktop interface concept
+
+![AERIS desktop concept showing VPN connection status and protection checks](./aeris-desktop-concept-en.png)
+
+*Design concept with sample data, not a screenshot of the current build.*
 ## What I verified
 
 | Environment | Result |
